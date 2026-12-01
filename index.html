@@ -1,1567 +1,2301 @@
 <!DOCTYPE html>
+
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+
 <meta name="theme-color" content="#080604">
+
 <title>BACANO WORLD</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
+
 :root {
+
   --gold:#ffd34e;
-  --gold2:#a96b12;
+
+  --gold2:#b77b1c;
+
   --black:#080604;
+
 }
 
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 
 html,body {
-  margin:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  background:#080604;
-  color:white;
-  font-family:'Rajdhani',Arial,sans-serif;
+
+  margin:0;width:100%;height:100%;overflow:hidden;
+
+  background:#080604;color:white;
+
+  font-family:Arial,Helvetica,sans-serif;
+
 }
 
-button { font:inherit; cursor:pointer; }
+button {font:inherit;cursor:pointer}
+
+button:focus-visible {outline:2px solid #fff0a0;outline-offset:3px}
+
+/* INTRO */
 
 #intro {
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:radial-gradient(ellipse at center,#49300e,#100b05 55%,#050403);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:24px;
+
+  position:fixed;inset:0;z-index:200;
+
+  display:flex;align-items:center;justify-content:center;
+
+  flex-direction:column;gap:24px;
+
+  background:radial-gradient(ellipse at center,#56340f 0%,#160e06 48%,#050403 100%);
+
   transition:opacity .8s,visibility .8s;
+
 }
 
 #intro img {
-  width:min(75vw,520px);
-  max-height:35vh;
-  object-fit:contain;
-  filter:drop-shadow(0 0 25px #ffbd26);
+
+  width:min(75vw,520px);max-height:35vh;object-fit:contain;
+
+  filter:drop-shadow(0 0 28px #ffbd26);
+
 }
 
 #intro p {
-  color:var(--gold);
-  letter-spacing:6px;
-  font-size:14px;
-  font-weight:700;
-  text-align:center;
+
+  color:var(--gold);letter-spacing:5px;font-size:11px;text-align:center;
+
 }
 
-#intro.hidden {
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-}
+#intro.hidden {opacity:0;visibility:hidden;pointer-events:none}
 
 .primary {
-  padding:17px 30px;
-  color:#160e00;
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:2px;
+
+  padding:16px 27px;color:#160e00;font-weight:900;letter-spacing:2px;
+
   border:1px solid #fff0a0;
+
   background:linear-gradient(135deg,#fff09a,#d79a16,#8b4e00);
+
   box-shadow:0 0 25px #e6a51a66;
+
 }
+
+/* MAIN GAME MENU */
+
+#mainMenu {
+
+  position:fixed;inset:0;z-index:150;
+
+  display:none;align-items:center;justify-content:center;
+
+  padding:clamp(15px,4vw,55px);
+
+  overflow:auto;
+
+  background:
+
+    radial-gradient(ellipse at 50% 40%,#56340f88,transparent 55%),
+
+    linear-gradient(135deg,#090705,#1b1108 55%,#050403);
+
+}
+
+#mainMenu.visible {display:flex;animation:menuFade .65s ease both}
+
+@keyframes menuFade {
+
+  from {opacity:0;transform:scale(1.025)}
+
+  to {opacity:1;transform:scale(1)}
+
+}
+
+.menu-frame {
+
+  position:relative;width:min(1100px,100%);
+
+  padding:clamp(22px,4vw,48px);
+
+  border:1px solid #b98627;
+
+  background:linear-gradient(145deg,#21170de8,#080604f5);
+
+  box-shadow:0 0 60px #d49b1b22,inset 0 0 35px #d49b1b0c;
+
+}
+
+.menu-frame:before {
+
+  content:"";position:absolute;inset:8px;
+
+  border:1px solid #b986273d;pointer-events:none;
+
+}
+
+.menu-top {
+
+  display:flex;align-items:center;justify-content:space-between;
+
+  gap:20px;margin-bottom:22px;
+
+}
+
+.menu-logo {width:min(230px,48%);max-height:85px;object-fit:contain}
+
+.menu-edition {
+
+  color:#d5b66e;font-size:10px;letter-spacing:4px;text-align:right;
+
+}
+
+.menu-title {
+
+  color:var(--gold);font-size:clamp(25px,5vw,48px);
+
+  letter-spacing:4px;font-weight:1000;margin:8px 0;
+
+  text-shadow:0 0 18px #f4b52d55;
+
+}
+
+.menu-subtitle {
+
+  color:#c8b99c;font-size:12px;letter-spacing:2px;
+
+  margin:0 0 25px;
+
+}
+
+.menu-grid {
+
+  display:grid;grid-template-columns:repeat(3,1fr);
+
+  gap:13px;
+
+}
+
+.menu-choice {
+
+  position:relative;min-height:120px;padding:20px 14px;
+
+  text-align:left;color:#ffe8a6;
+
+  border:1px solid #76511d;
+
+  background:linear-gradient(145deg,#30200e,#100b06);
+
+  overflow:hidden;transition:.3s;
+
+  opacity:0;transform:translateY(18px);
+
+  animation:choiceIn .55s ease forwards;
+
+}
+
+.menu-choice:nth-child(1){animation-delay:.08s}
+
+.menu-choice:nth-child(2){animation-delay:.16s}
+
+.menu-choice:nth-child(3){animation-delay:.24s}
+
+.menu-choice:nth-child(4){animation-delay:.32s}
+
+.menu-choice:nth-child(5){animation-delay:.40s}
+
+.menu-choice:nth-child(6){animation-delay:.48s}
+
+@keyframes choiceIn {to{opacity:1;transform:translateY(0)}}
+
+.menu-choice:before {
+
+  content:"";position:absolute;top:-50%;left:-90%;width:45%;height:200%;
+
+  transform:rotate(25deg);
+
+  background:linear-gradient(90deg,transparent,#fff8c777,transparent);
+
+  transition:left .65s;
+
+}
+
+.menu-choice:hover:before {left:150%}
+
+.menu-choice:hover {
+
+  transform:translateY(-4px);border-color:#ffe69a;
+
+  box-shadow:0 0 25px #ffca4244,inset 0 0 15px #e5a82a22;
+
+}
+
+.menu-number {display:block;color:#a8792a;font-size:11px;letter-spacing:2px;margin-bottom:12px}
+
+.menu-choice strong {display:block;font-size:clamp(14px,2vw,19px);letter-spacing:1.5px}
+
+.menu-choice small {display:block;color:#aa9a7e;font-size:10px;margin-top:8px;letter-spacing:1px}
+
+.menu-bottom {
+
+  display:flex;align-items:center;justify-content:space-between;
+
+  gap:15px;margin-top:25px;color:#a99a7c;font-size:10px;letter-spacing:2px;
+
+}
+
+#enterStudio {
+
+  padding:13px 20px;color:#1b1000;font-weight:900;letter-spacing:1.5px;
+
+  border:1px solid #fff0a0;background:linear-gradient(135deg,#fff09a,#d79a16);
+
+}
+
+#closeMainMenu {
+
+  position:absolute;right:15px;top:15px;z-index:2;
+
+  width:42px;height:42px;border-radius:50%;
+
+  color:#ffe7a0;background:#130d07;border:1px solid #c18b2d;
+
+  font-size:25px;line-height:1;
+
+}
+
+#closeMainMenu:hover {background:#6b4613;color:white;box-shadow:0 0 18px #ffca42}
+
+/* HEADER AND STUDIO */
 
 header {
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  z-index:20;
-  min-height:82px;
-  padding:12px 24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-  background:linear-gradient(#050403f5,#050403aa,transparent);
-}
 
-.brand img {
-  width:130px;
-  max-height:52px;
-  object-fit:contain;
-}
+  position:fixed;top:0;left:0;right:0;z-index:30;
 
-nav {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-}
+  min-height:72px;padding:10px 18px;
 
-nav button,.mobile-nav button,.sound {
-  position:relative;
-  overflow:hidden;
-  padding:13px 18px;
-  color:#ffe7a0;
-  background:linear-gradient(135deg,#30200d,#090705);
-  border:1px solid #b98627;
-  border-radius:4px;
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:15px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  box-shadow:0 0 9px #e5a82a22,inset 0 0 8px #e5a82a16;
-  transition:.25s;
-}
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
 
-nav button::after,.mobile-nav button::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  border:1px solid transparent;
-  background:linear-gradient(110deg,transparent,#fff6b8aa,transparent) border-box;
-  mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
-  mask-composite:exclude;
-  transform:translateX(-120%);
-  animation:menuShine 5s infinite;
+  background:linear-gradient(#050403ee,#05040399,transparent);
+
   pointer-events:none;
+
 }
 
-@keyframes menuShine {
-  0%,65% { transform:translateX(-120%); }
-  100% { transform:translateX(120%); }
+header > * {pointer-events:auto}
+
+.brand img {width:112px;max-height:48px;object-fit:contain}
+
+nav {display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+
+nav button,.sound,.quick-toggle {
+
+  position:relative;overflow:hidden;padding:10px 12px;
+
+  color:#ffe7a0;background:linear-gradient(135deg,#251707,#090705);
+
+  border:1px solid #b98627;border-radius:4px;
+
+  font-size:10px;font-weight:900;letter-spacing:1px;transition:.25s;
+
 }
 
-nav button:hover,.mobile-nav button:hover,.sound:hover {
-  color:#fff;
-  border-color:#fff0a0;
-  box-shadow:0 0 18px #ffca42aa,inset 0 0 12px #e5a82a44;
-  transform:translateY(-2px);
+nav button:hover,.sound:hover,.quick-toggle:hover {
+
+  color:#fff;border-color:#fff0a0;
+
+  box-shadow:0 0 18px #ffca4288;transform:translateY(-2px);
+
 }
 
-.sound {
-  white-space:nowrap;
-  font-size:14px;
-}
+.sound {white-space:nowrap}
 
 #stage {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
+
+  position:fixed;inset:0;width:100%;height:100%;overflow:hidden;
+
   background:#17100a;
+
 }
 
-#scene {
-  display:block;
-  width:100%;
-  height:100%;
-  touch-action:none;
-  outline:none;
-}
+#scene {display:block;width:100%;height:100%;touch-action:none}
 
 .vignette {
-  pointer-events:none;
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(0deg,#05040399,transparent 23%,transparent 75%,#05040366),
-    radial-gradient(ellipse,transparent 35%,#0009 100%);
+
+  pointer-events:none;position:absolute;inset:0;
+
+  background:linear-gradient(0deg,#050403aa,transparent 24%,transparent 75%,#05040366),
+
+  radial-gradient(ellipse,transparent 40%,#0009 100%);
+
 }
 
 .hint {
-  position:absolute;
-  bottom:22px;
-  left:50%;
-  transform:translateX(-50%);
-  padding:10px 17px;
-  max-width:80%;
-  width:max-content;
-  text-align:center;
-  color:#ffe4a0;
-  background:#080604d9;
-  border:1px solid #a87b2a;
-  box-shadow:0 0 15px #e8ad3233;
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:1.5px;
-  pointer-events:none;
+
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+
+  padding:10px 15px;max-width:90%;width:max-content;text-align:center;
+
+  color:#ffe4a0;background:#080604d9;border:1px solid #a87b2a;
+
+  font-size:10px;letter-spacing:1px;pointer-events:none;
+
 }
 
-.mobile-nav { display:none; }
+#studioUI {display:none}
 
-.move-controls {
-  position:fixed;
-  z-index:26;
-  left:18px;
-  bottom:25px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:7px;
-  pointer-events:none;
+#studioUI.visible {display:block}
+
+#quickMenu {
+
+  position:fixed;z-index:35;top:82px;right:14px;
+
+  width:min(280px,calc(100vw - 28px));
+
+  padding:15px;background:#100b07f2;border:1px solid #b98627;
+
+  box-shadow:0 10px 35px #000b;display:none;
+
 }
 
-.move-row {
-  display:flex;
-  gap:7px;
+#quickMenu.open {display:block;animation:menuFade .2s ease}
+
+#quickMenu strong {
+
+  display:block;color:var(--gold);font-size:13px;
+
+  letter-spacing:2px;margin-bottom:12px;
+
 }
 
-.move-controls button {
-  width:49px;
-  height:49px;
-  color:#ffe5a0;
-  background:#100b06dd;
-  border:1px solid #d39a2e;
-  border-radius:9px;
-  box-shadow:0 0 15px #0009,inset 0 0 10px #e3a72b22;
-  font-size:23px;
-  font-weight:900;
-  pointer-events:auto;
+#quickMenu button {
+
+  display:block;width:100%;text-align:left;padding:12px;margin:5px 0;
+
+  color:#ffe8a6;background:#201609;border:1px solid #79551f;
+
+  font-weight:900;font-size:11px;letter-spacing:1px;
+
+}
+
+#quickMenu button:hover {border-color:#fff0a0;background:#39250d}
+
+.quick-toggle {position:fixed;z-index:36;top:83px;right:14px}
+
+/* MOVEMENT CONTROLS */
+
+#moveControls {
+
+  position:fixed;z-index:32;left:15px;bottom:20px;
+
+  display:none;gap:8px;align-items:center;
+
+}
+
+#moveControls.visible {display:flex}
+
+.move-btn {
+
+  width:52px;height:52px;border-radius:50%;
+
+  color:#ffe6a0;background:#100b07dd;border:1px solid #c18b2d;
+
+  font-size:21px;box-shadow:0 0 15px #0008;
+
   touch-action:none;
-  user-select:none;
-  -webkit-user-select:none;
+
 }
 
-.move-controls button:active {
-  background:#6b4612;
-  transform:scale(.94);
+.move-btn:active {background:#795015}
+
+#lookPrompt {
+
+  position:fixed;z-index:34;left:50%;top:58%;
+
+  transform:translate(-50%,-50%);
+
+  padding:9px 15px;color:#1a1000;background:#ffdc78;
+
+  font-size:11px;font-weight:1000;letter-spacing:2px;
+
+  box-shadow:0 0 20px #ffca42aa;display:none;
+
+  pointer-events:none;white-space:nowrap;
+
 }
+
+#lookPrompt.visible {display:block;animation:promptPulse 1.2s infinite alternate}
+
+@keyframes promptPulse {to{box-shadow:0 0 30px #ffca42}}
+
+#crosshair {
+
+  position:fixed;z-index:31;left:50%;top:50%;
+
+  width:7px;height:7px;border:1px solid #ffe4a0;border-radius:50%;
+
+  transform:translate(-50%,-50%);pointer-events:none;opacity:.65;
+
+}
+
+/* CONTENT PANELS */
 
 #panel {
-  position:fixed;
-  inset:0;
-  z-index:50;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-  background:#000d;
-  backdrop-filter:blur(9px);
+
+  position:fixed;inset:0;z-index:100;display:none;
+
+  align-items:center;justify-content:center;padding:15px;
+
+  background:#000d;backdrop-filter:blur(8px);
+
 }
 
-#panel.open { display:flex; }
+#panel.open {display:flex}
 
 .panel-inner {
-  position:relative;
-  width:min(1000px,100%);
-  max-height:88dvh;
-  overflow-y:auto;
-  padding:clamp(22px,4vw,44px);
-  background:
-    radial-gradient(ellipse at top right,#3b260f55,transparent 55%),
-    linear-gradient(145deg,#21170d,#090705 75%);
-  border:1px solid #d5a333;
-  box-shadow:0 0 45px #c38a2444,0 20px 80px #000;
+
+  position:relative;width:min(940px,100%);max-height:88dvh;
+
+  overflow-y:auto;padding:clamp(20px,4vw,40px);
+
+  background:linear-gradient(145deg,#21170d,#090705 75%);
+
+  border:1px solid #d5a333;box-shadow:0 0 45px #c38a2444,0 20px 80px #000;
+
   border-radius:8px;
+
 }
 
 .close {
-  position:sticky;
-  float:right;
-  top:0;
-  z-index:2;
-  width:43px;
-  height:43px;
-  color:white;
-  background:#211608;
-  border:1px solid var(--gold);
-  border-radius:50%;
-  font-size:25px;
+
+  position:sticky;float:right;top:0;z-index:2;width:40px;height:40px;
+
+  color:white;background:#211608;border:1px solid var(--gold);
+
+  border-radius:50%;font-size:23px;
+
 }
 
 h2 {
-  color:var(--gold);
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:clamp(34px,6vw,54px);
-  line-height:1;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  margin:0 0 20px;
+
+  color:var(--gold);font-size:clamp(25px,5vw,43px);
+
+  letter-spacing:2px;text-transform:uppercase;margin:0 0 15px;
+
+  font-family:Georgia,serif;
+
 }
 
-h3 {
-  color:#ffe19a;
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:25px;
-  letter-spacing:1px;
-}
+h3 {color:#ffe19a;font-family:Georgia,serif}
 
-p {
-  color:#eee;
-  font-size:18px;
-  line-height:1.55;
-}
+p {color:#eee;line-height:1.65}
 
-.muted { color:#bdb3a2; }
+.muted {color:#bdb3a2}
 
 .grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));
-  gap:24px;
-  margin-top:28px;
+
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));
+
+  gap:20px;margin-top:25px;
+
 }
 
 .card {
-  padding:25px;
-  background:linear-gradient(145deg,#30200e,#100c08);
-  border:1px solid #78551e;
-  border-radius:6px;
-  box-shadow:inset 0 0 15px #d49b1b0c,0 8px 20px #0005;
-  transition:transform .25s,border-color .25s;
+
+  padding:24px;background:linear-gradient(145deg,#30200e,#100c08);
+
+  border:1px solid #78551e;border-radius:5px;
+
+  box-shadow:inset 0 0 15px #d49b1b0c;
+
 }
 
-.card:hover {
-  transform:translateY(-4px);
-  border-color:#e4b54a;
-}
+.card strong {display:block;color:#ffdf80;font-size:18px;margin-bottom:12px}
 
-.card strong {
-  display:block;
-  color:#ffdf80;
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:25px;
-  letter-spacing:1px;
-  margin-bottom:12px;
-}
-
-.price {
-  color:#fff;
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:31px;
-  font-weight:900;
-  margin:16px 0;
-}
+.price {font-size:24px;font-weight:900;margin:15px 0}
 
 .action {
-  display:inline-block;
-  padding:13px 19px;
-  margin-top:12px;
-  color:#170e00;
-  background:linear-gradient(135deg,#fff09a,#e5ae2e,#b8790c);
-  border:1px solid #fff0a0;
-  text-decoration:none;
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:900;
-  font-size:17px;
-  letter-spacing:1px;
+
+  display:inline-block;padding:13px 18px;margin-top:12px;
+
+  color:#170e00;background:linear-gradient(135deg,#fff09a,#e5ae2e,#b8790c);
+
+  border:1px solid #fff0a0;text-decoration:none;
+
+  font-weight:900;font-size:12px;letter-spacing:1px;
+
 }
 
-.action:hover { filter:brightness(1.15); }
+.action:hover {filter:brightness(1.15)}
 
 .event-image {
-  display:block;
-  width:100%;
-  max-height:600px;
-  object-fit:contain;
-  background:#080604;
-  border:1px solid #75551f;
+
+  display:block;width:100%;max-height:600px;object-fit:contain;
+
+  background:#080604;border:1px solid #75551f;
+
 }
 
 .gallery {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:14px;
-  margin-top:28px;
+
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+
+  gap:12px;margin-top:22px;
+
 }
 
 .gallery img {
-  width:100%;
-  height:260px;
-  object-fit:cover;
-  border:1px solid #9a7025;
-  border-radius:4px;
+
+  width:100%;height:260px;object-fit:cover;
+
+  border:1px solid #9a7025;border-radius:4px;
+
 }
 
-.stat {
-  color:var(--gold);
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:clamp(34px,5vw,52px);
-  font-weight:900;
-  margin:8px 0;
+.stat {color:var(--gold);font-size:clamp(28px,5vw,48px);font-weight:900;margin:8px 0}
+
+.prize {line-height:1.8;padding-left:20px}
+
+.spotify-logo {display:block;width:90px;height:90px;object-fit:contain;margin:10px 0 20px}
+
+.award-trophy {
+
+  display:flex;justify-content:center;align-items:center;
+
+  padding:10px;margin:10px auto 25px;
+
 }
 
-.stat small {
-  display:block;
-  color:#eee;
-  font-family:'Rajdhani',sans-serif;
-  font-size:15px;
-  line-height:1.5;
-  font-weight:700;
-}
+.award-trophy img {width:120px;max-height:120px;object-fit:contain}
 
-.prize {
-  line-height:1.9;
-  padding-left:20px;
-  font-size:17px;
-}
+/* MOBILE */
 
-.spotify-logo {
-  display:block;
-  width:100px;
-  height:100px;
-  object-fit:contain;
-  margin:15px 0 20px;
-}
+.mobile-nav {display:none}
 
 @media(max-width:850px) {
-  header {
-    min-height:60px;
-    padding:6px 12px;
-  }
 
-  .brand img { width:95px;max-height:40px; }
-  header nav { display:none; }
+  header {min-height:60px;padding:7px 10px}
 
-  .sound {
-    font-size:13px;
-    padding:10px 13px;
-  }
+  .brand img {width:82px;max-height:38px}
+
+  header nav {display:none}
+
+  .sound {font-size:9px;padding:9px}
 
   .mobile-nav {
-    display:flex;
-    position:fixed;
-    z-index:25;
-    left:7px;
-    right:7px;
+
+    display:flex;position:fixed;z-index:29;left:7px;right:7px;
+
     bottom:max(8px,env(safe-area-inset-bottom));
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:6px;
-    pointer-events:none;
+
+    justify-content:center;flex-wrap:wrap;gap:5px;pointer-events:none;
+
   }
 
   .mobile-nav button {
-    pointer-events:auto;
-    padding:10px 13px;
-    font-size:14px;
+
+    pointer-events:auto;padding:8px 9px;font-size:9px;
+
+    color:#ffe7a0;background:#100b07eF;border:1px solid #b98627;
+
+    font-weight:900;
+
   }
 
-  .hint {
-    bottom:130px;
-    left:50%;
-    max-width:65%;
-    font-size:11px;
-  }
+  .hint {bottom:105px;font-size:9px}
 
-  .move-controls {
-    left:12px;
-    bottom:115px;
-  }
+  #moveControls {bottom:105px;left:12px}
 
-  .move-controls button {
-    width:43px;
-    height:43px;
-    font-size:20px;
-  }
+  .move-btn {width:46px;height:46px}
 
-  .gallery img { height:190px; }
+  #quickMenu {top:65px;right:8px}
 
-  #panel { padding:8px; }
+  .quick-toggle {top:65px;right:8px}
 
-  .panel-inner {
-    max-height:86dvh;
-    padding:22px 17px;
-  }
+  .gallery img {height:190px}
 
-  .grid { gap:17px; }
-  .card { padding:21px; }
+  #panel {padding:8px}
+
+  .panel-inner {max-height:86dvh;padding:20px 16px}
+
+  .menu-grid {grid-template-columns:repeat(2,1fr);gap:9px}
+
+  .menu-choice {min-height:105px;padding:15px 12px}
+
+  .menu-top {margin-bottom:15px}
+
+  .menu-bottom {flex-direction:column;align-items:stretch}
+
+  #enterStudio {width:100%}
+
 }
 
 @media(max-width:390px) {
-  .mobile-nav { gap:4px; }
-  .mobile-nav button { padding:8px 10px;font-size:12px; }
-  .move-controls { bottom:125px; }
+
+  .menu-choice {min-height:95px}
+
+  .menu-choice strong {font-size:12px}
+
+  .mobile-nav {gap:4px}
+
+  .mobile-nav button {padding:7px 6px;font-size:8px}
+
 }
+
 </style>
+
 </head>
 
 <body>
 
+<!-- MÚSICA LOCAL -->
+
+<audio id="bgMusic"
+
+  src="./FERNANDO%20COSTA%20-%20GRECOFERNANDA.mp3"
+
+  preload="none" loop></audio>
+
+<!-- PANTALLA DE ENTRADA -->
+
 <div id="intro">
+
   <img src="./bacano-logo.png" alt="BACANO">
+
   <p>ESTUDIO · CULTURA · TALENTO</p>
+
   <button class="primary" id="enter">ENTRAR EN BACANO WORLD</button>
+
 </div>
 
-<header>
+<!-- MENÚ PRINCIPAL -->
+
+<div id="mainMenu">
+
+  <div class="menu-frame">
+
+    <button id="closeMainMenu" aria-label="Entrar en el estudio" title="Entrar en el estudio">×</button>
+
+    <div class="menu-top">
+
+      <img class="menu-logo" src="./bacano-logo.png" alt="BACANO WORLD">
+
+      <div class="menu-edition">MUSIC · CULTURE · TALENT<br>INTERACTIVE EXPERIENCE</div>
+
+    </div>
+
+    <div class="menu-title">MENÚ PRINCIPAL</div>
+
+    <p class="menu-subtitle">SELECCIONA TU DESTINO</p>
+
+    <div class="menu-grid">
+
+      <button class="menu-choice" data-section="services">
+
+        <span class="menu-number">01 / SERVICIOS</span>
+
+        <strong>SERVICIOS</strong>
+
+        <small>CREA · PRODUCE · CRECE</small>
+
+      </button>
+
+      <button class="menu-choice" data-section="join">
+
+        <span class="menu-number">02 / TALENTO</span>
+
+        <strong>ÚNETE A BACANO</strong>
+
+        <small>INSCRIBE TU PROYECTO</small>
+
+      </button>
+
+      <button class="menu-choice" data-section="events">
+
+        <span class="menu-number">03 / EXPERIENCIAS</span>
+
+        <strong>EVENTOS</strong>
+
+        <small>FESTIVALES Y ENTRADAS</small>
+
+      </button>
+
+      <button class="menu-choice" data-section="about">
+
+        <span class="menu-number">04 / BACANO</span>
+
+        <strong>QUIÉNES SOMOS</strong>
+
+        <small>HISTORIA Y TRAYECTORIA</small>
+
+      </button>
+
+      <button class="menu-choice" data-section="playlist">
+
+        <span class="menu-number">05 / MÚSICA</span>
+
+        <strong>PLAYLIST OFICIAL</strong>
+
+        <small>ESCUCHA BACANO</small>
+
+      </button>
+
+      <button class="menu-choice" data-section="awards">
+
+        <span class="menu-number">06 / COMPETICIÓN</span>
+
+        <strong>BACANO AWARDS</strong>
+
+        <small>DESCUBRE LOS PREMIOS</small>
+
+      </button>
+
+    </div>
+
+    <div class="menu-bottom">
+
+      <span>EXPLORA EL UNIVERSO BACANO</span>
+
+      <button id="enterStudio">ENTRAR EN EL ESTUDIO 3D →</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ESTUDIO -->
+
+<header id="studioHeader" style="display:none">
+
   <a class="brand" href="#" aria-label="BACANO WORLD">
+
     <img src="./bacano-logo.png" alt="BACANO">
+
   </a>
+
   <nav id="desktopNav"></nav>
+
   <button class="sound" id="soundBtn" aria-pressed="false">♫ SONIDO OFF</button>
+
 </header>
 
 <section id="stage">
+
   <canvas id="scene"></canvas>
+
   <div class="vignette"></div>
-  <div class="hint">DESLIZA PARA MIRAR · USA LAS FLECHAS PARA MOVERTE · PULSA LOS OBJETOS</div>
+
+  <div class="hint" id="studioHint">MIRA A TU ALREDEDOR · ACÉRCATE A LOS CARTELES · INTERACTÚA</div>
+
 </section>
 
-<div class="move-controls" aria-label="Controles de movimiento">
-  <button id="moveForward" aria-label="Avanzar">▲</button>
-  <div class="move-row">
-    <button id="moveLeft" aria-label="Mover a la izquierda">◀</button>
-    <button id="moveBack" aria-label="Retroceder">▼</button>
-    <button id="moveRight" aria-label="Mover a la derecha">▶</button>
+<div id="studioUI">
+
+  <button class="quick-toggle" id="quickToggle">☰ EXPLORAR</button>
+
+  <div id="quickMenu">
+
+    <strong>MENÚ BACANO WORLD</strong>
+
+    <div id="quickMenuItems"></div>
+
   </div>
+
+  <div id="crosshair"></div>
+
+  <div id="lookPrompt">PULSA AQUÍ</div>
+
+  <div id="moveControls">
+
+    <button class="move-btn" id="moveBack" aria-label="Retroceder">↓</button>
+
+    <button class="move-btn" id="moveForward" aria-label="Avanzar">↑</button>
+
+  </div>
+
 </div>
 
 <div class="mobile-nav" id="mobileNav"></div>
 
+<!-- PANELES -->
+
 <div id="panel" role="dialog" aria-modal="true">
+
   <div class="panel-inner">
+
     <button class="close" id="closePanel" aria-label="Cerrar">×</button>
+
     <div id="panelContent"></div>
+
   </div>
+
 </div>
 
-<audio id="bgMusic" src="./FERNANDO%20COSTA%20-%20GRECOFERNANDA.mp3" preload="none" loop></audio>
-
 <script type="module">
+
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-/* =========================================
-   CONFIGURACIÓN
-========================================= */
+/* CONFIGURACIÓN */
 
 const ASSET = './';
 
 const LINKS = {
+
   whatsapp:'34691060949',
+
   form:'https://docs.google.com/forms/d/e/1FAIpQLScReEPVZ1YcUruacPpzO_BmEiFaPpfYRSLTTyqUwsN_-WMLfg/viewform?usp=dialog',
+
   tickets:'https://www.fourvenues.com/bacano-world/WLM7',
+
   spotify:'https://open.spotify.com/playlist/4khlrkM64DvTCKyZVYvG81?si=JfrDFvSeSWG8ufRvguERsA&utm_source=copy-link&pi=IphMl_jTTsiZR'
+
 };
 
 const services = [
+
   ['Portada musical','30 €','Hola, quiero contratar una portada musical.'],
+
   ['Edición de reels','25 €','Hola, quiero contratar un servicio de edición de reels.'],
+
   ['Videoclip','Desde 250 €','Hola, quiero contratar un videoclip.'],
+
   ['Sesión fotográfica','Desde 80 €','Hola, quiero contratar una sesión fotográfica.'],
+
   ['Promoción musical','Desde 100 €','Hola, quiero contratar promoción musical.'],
+
   ['Grabación de estudio','Desde 90 €','Hola, quiero contratar una grabación de estudio.']
+
 ];
 
 const awards = [
-  {
-    name:'1.er puesto',
-    items:[
-      'Actuación en Indomable Party',
-      'Acceso durante un mes a BACANO Agency',
-      'Camiseta Indomable Football Club de manga corta de Senli Studio',
-      'Vídeo promocional del artista en las cuentas de Prietoz y BACANO WORLD',
-      '100 € en productos de GLWP',
-      'Inscripción directa a la siguiente edición'
-    ]
-  },
-  {
-    name:'2.º puesto',
-    items:[
-      'Gorra de Senli Studio',
-      'Inscripción directa a la siguiente edición',
-      'Portada visualizer de Gold Beat',
-      '30 € en productos de GLWP'
-    ]
-  },
-  {
-    name:'3.er puesto',
-    items:[
-      'Camiseta básica de Senli Studio',
-      'Inscripción directa a la siguiente edición',
-      'Pegatinas GLWP',
-      '30 % de descuento en toda la web de GLWP'
-    ]
-  }
+
+  {name:'1.er puesto',items:[
+
+    'Actuación en Indomable Party',
+
+    'Acceso durante un mes a BACANO Agency',
+
+    'Camiseta Indomable Football Club de manga corta de Senli Studio',
+
+    'Vídeo promocional del artista en las cuentas de Prietoz y BACANO WORLD',
+
+    '100 € en productos de GLWP',
+
+    'Inscripción directa a la siguiente edición'
+
+  ]},
+
+  {name:'2.º puesto',items:[
+
+    'Gorra de Senli Studio',
+
+    'Inscripción directa a la siguiente edición',
+
+    'Portada visualizer de Gold Beat',
+
+    '30 € en productos de GLWP'
+
+  ]},
+
+  {name:'3.er puesto',items:[
+
+    'Camiseta básica de Senli Studio',
+
+    'Inscripción directa a la siguiente edición',
+
+    'Pegatinas GLWP',
+
+    '30 % de descuento en toda la web de GLWP'
+
+  ]}
+
 ];
 
 const navItems = [
+
   ['Servicios','services'],
+
   ['Únete','join'],
+
   ['Eventos','events'],
+
   ['Quiénes somos','about'],
+
   ['Playlist','playlist'],
-  ['BACANO Awards','awards']
+
+  ['Awards','awards']
+
 ];
 
-/* =========================================
-   PANELES DE CONTENIDO
-========================================= */
+/* PANELES DE CONTENIDO */
 
 const panel = document.getElementById('panel');
+
 const panelContent = document.getElementById('panelContent');
 
-function openPanel(id) {
+let panelReturn = 'studio';
+
+function openPanel(id,returnTo='studio') {
+
+  panelReturn = returnTo;
+
   let html = '';
 
   if(id === 'services') {
+
     html = `
+
       <h2>Servicios BACANO</h2>
-      <p>Cuéntanos qué necesitas. Elige el servicio que buscas y contacta directamente con nuestro equipo.</p>
+
+      <p>Cuéntanos qué necesitas. Al solicitar un servicio, se abrirá WhatsApp con un mensaje preparado para hablar directamente contigo.</p>
+
       <div class="grid">
+
         ${services.map(s => `
+
           <article class="card">
+
             <strong>${s[0]}</strong>
+
             <div class="price">${s[1]}</div>
+
             <a class="action" target="_blank" rel="noopener"
+
               href="https://wa.me/${LINKS.whatsapp}?text=${encodeURIComponent(s[2])}">
+
               SOLICITAR SERVICIO
+
             </a>
-          </article>
-        `).join('')}
+
+          </article>`).join('')}
+
       </div>`;
+
   }
 
   if(id === 'join') {
+
     html = `
+
       <h2>Únete a BACANO</h2>
+
       <p>¿Quieres cantar en BACANO? ¿Te gustaría actuar en nuestros festivales y formar parte de un ecosistema que conecta artistas, DJs, productores y creativos?</p>
+
       <p class="muted">Actualmente, la inscripción está dirigida a proyectos musicales y artistas que quieran formar parte de BACANO o actuar en nuestros festivales.</p>
+
       <a class="action" target="_blank" rel="noopener" href="${LINKS.form}">INSCRIBE TU PROYECTO</a>`;
+
   }
 
   if(id === 'events') {
+
     html = `
+
       <h2>Eventos y entradas</h2>
+
       <div class="grid">
+
         <article class="card">
+
           <img class="event-image" src="${ASSET}bacano-fest-v-diciembre.jpg" alt="Cartel BACANO FEST V">
+
           <h3>BACANO FEST V</h3>
+
           <p>9 de diciembre · 20:00<br>Sala Barracudas</p>
+
           <a class="action" target="_blank" rel="noopener" href="${LINKS.tickets}">COMPRAR ENTRADAS</a>
+
         </article>
+
       </div>`;
+
   }
 
   if(id === 'about') {
+
     html = `
+
       <h2>Quiénes somos</h2>
+
       <p>Organizamos festivales para artistas emergentes y conectamos cantantes, DJs, productores, diseñadores y creativos en un mismo ecosistema para impulsar talento real.</p>
+
       <h3>Nuestra trayectoria</h3>
+
       <div class="grid">
-        <div class="card">
-          <div class="stat" data-target="1000000">0+</div>
-          <small>CUENTAS ALCANZADAS</small>
-        </div>
-        <div class="card">
-          <div class="stat" data-target="5000">0+</div>
-          <small>TICKETS VENDIDOS</small>
-        </div>
-        <div class="card">
-          <div class="stat" data-target="30">0+</div>
-          <small>EVENTOS Y SHOWCASES POR TODA ESPAÑA</small>
-        </div>
+
+        <div class="card"><div class="stat" data-target="1000000">0+</div><small>CUENTAS ALCANZADAS</small></div>
+
+        <div class="card"><div class="stat" data-target="5000">0+</div><small>TICKETS VENDIDOS</small></div>
+
+        <div class="card"><div class="stat" data-target="30">0+</div><small>EVENTOS Y SHOWCASES POR TODA ESPAÑA</small></div>
+
       </div>
+
       <div class="gallery">
+
         ${[1,2,3,4,5].map(n => `
-          <img loading="lazy"
-            src="${ASSET}concierto-artista-0${n}.jpeg"
-            alt="Fotografía de concierto BACANO ${n}">
-        `).join('')}
+
+          <img loading="lazy" src="${ASSET}concierto-artista-0${n}.jpeg"
+
+          alt="Fotografía de concierto BACANO ${n}">`).join('')}
+
       </div>`;
+
   }
 
   if(id === 'playlist') {
+
     html = `
+
       <h2>Playlist oficial</h2>
+
       <p>La selección musical oficial de BACANO WORLD.</p>
+
       <img class="spotify-logo" src="${ASSET}spotify-logo.png" alt="Spotify">
+
       <p>Descubre nuestra selección musical y escucha la playlist oficial.</p>
+
       <a class="action" target="_blank" rel="noopener" href="${LINKS.spotify}">ESCUCHAR EN SPOTIFY</a>`;
+
   }
 
   if(id === 'awards') {
+
     html = `
+
       <h2>BACANO Awards</h2>
+
       <p>Estos son los premios para los tres primeros puestos.</p>
+
+      <div class="award-trophy">
+
+        <div id="trophyPanelCanvas" style="width:130px;height:145px"></div>
+
+      </div>
+
       <div class="grid">
+
         ${awards.map(a => `
+
           <article class="card">
+
             <strong>${a.name}</strong>
+
             <ul class="prize">${a.items.map(x => `<li>${x}</li>`).join('')}</ul>
-          </article>
-        `).join('')}
+
+          </article>`).join('')}
+
       </div>`;
+
   }
 
   panelContent.innerHTML = html;
+
   panel.classList.add('open');
 
   if(id === 'about') animateStats();
+
+  if(id === 'awards') makePanelTrophy();
+
 }
 
 function closePanel() {
+
   panel.classList.remove('open');
+
+  if(panelReturn === 'main') {
+
+    document.getElementById('mainMenu').classList.add('visible');
+
+  }
+
 }
 
 document.getElementById('closePanel').addEventListener('click',closePanel);
 
-panel.addEventListener('click',e => {
-  if(e.target === panel) closePanel();
-});
+panel.addEventListener('click',e => {if(e.target === panel) closePanel()});
 
-document.addEventListener('keydown',e => {
-  if(e.key === 'Escape') closePanel();
-});
+document.addEventListener('keydown',e => {if(e.key === 'Escape') closePanel()});
 
-function buildNav(target) {
-  const el = document.getElementById(target);
-
-  navItems.forEach(([label,id]) => {
-    const b = document.createElement('button');
-    b.textContent = label;
-    b.addEventListener('click',() => openPanel(id));
-    el.appendChild(b);
-  });
-}
-
-buildNav('desktopNav');
-buildNav('mobileNav');
-
-/* Contadores animados uno después de otro */
 function animateStats() {
-  const nodes = [...document.querySelectorAll('.stat[data-target]')];
 
-  nodes.forEach(node => {
-    node.textContent = '0+';
-  });
+  document.querySelectorAll('.stat[data-target]').forEach(node => {
 
-  let index = 0;
-
-  function nextCounter() {
-    if(index >= nodes.length) return;
-
-    const node = nodes[index];
     const target = Number(node.dataset.target);
+
     const start = performance.now();
-    const duration = 2600;
+
+    const duration = 4000;
 
     function tick(now) {
+
       const t = Math.min(1,(now-start)/duration);
+
       const ease = 1-Math.pow(1-t,4);
-      const value = Math.floor(target*ease);
 
-      node.textContent = new Intl.NumberFormat('es-ES').format(value)+'+';
+      node.textContent = new Intl.NumberFormat('es-ES').format(Math.floor(target*ease))+'+';
 
-      if(t < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        index++;
-        setTimeout(nextCounter,450);
-      }
+      if(t < 1) requestAnimationFrame(tick);
+
     }
 
     requestAnimationFrame(tick);
-  }
 
-  nextCounter();
+  });
+
 }
 
-/* =========================================
-   ESCENA 3D
-========================================= */
+/* NAVEGACIÓN */
+
+function buildNav(target) {
+
+  const el = document.getElementById(target);
+
+  navItems.forEach(([label,id]) => {
+
+    const b = document.createElement('button');
+
+    b.textContent = label;
+
+    b.addEventListener('click',() => openPanel(id,'studio'));
+
+    el.appendChild(b);
+
+  });
+
+}
+
+buildNav('desktopNav');
+
+buildNav('mobileNav');
+
+const quickMenuItems = document.getElementById('quickMenuItems');
+
+navItems.forEach(([label,id]) => {
+
+  const b = document.createElement('button');
+
+  b.textContent = label.toUpperCase();
+
+  b.addEventListener('click',() => {
+
+    document.getElementById('quickMenu').classList.remove('open');
+
+    openPanel(id,'studio');
+
+  });
+
+  quickMenuItems.appendChild(b);
+
+});
+
+document.getElementById('quickToggle').addEventListener('click',() => {
+
+  document.getElementById('quickMenu').classList.toggle('open');
+
+});
+
+/* INTRO Y MENÚ PRINCIPAL */
+
+const intro = document.getElementById('intro');
+
+const mainMenu = document.getElementById('mainMenu');
+
+const studioHeader = document.getElementById('studioHeader');
+
+const studioUI = document.getElementById('studioUI');
+
+document.getElementById('enter').addEventListener('click',() => {
+
+  intro.classList.add('hidden');
+
+  mainMenu.classList.add('visible');
+
+});
+
+function enterStudio() {
+
+  mainMenu.classList.remove('visible');
+
+  studioHeader.style.display = 'flex';
+
+  studioUI.classList.add('visible');
+
+  document.getElementById('studioHint').style.display = 'block';
+
+}
+
+document.getElementById('closeMainMenu').addEventListener('click',enterStudio);
+
+document.getElementById('enterStudio').addEventListener('click',enterStudio);
+
+document.querySelectorAll('.menu-choice').forEach(button => {
+
+  button.addEventListener('click',() => {
+
+    const id = button.dataset.section;
+
+    mainMenu.classList.remove('visible');
+
+    openPanel(id,'main');
+
+  });
+
+});
+
+/* ESCENA 3D */
 
 const canvas = document.getElementById('scene');
 
-const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias:true,
-  alpha:false
-});
+const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
 
 renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.7));
+
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+
 renderer.shadowMap.enabled = true;
+
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
 renderer.setSize(window.innerWidth,window.innerHeight);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x17100a);
-scene.fog = new THREE.Fog(0x17100a,19,42);
 
-const camera = new THREE.PerspectiveCamera(
-  72,
-  window.innerWidth/window.innerHeight,
-  .1,
-  100
-);
+scene.background = new THREE.Color(0x17100a);
+
+scene.fog = new THREE.Fog(0x17100a,18,42);
+
+const camera = new THREE.PerspectiveCamera(70,window.innerWidth/window.innerHeight,.1,100);
 
 let yaw = 0;
-let pitch = -.06;
 
-camera.position.set(0,1.68,7.2);
+let pitch = -.05;
+
+camera.position.set(0,1.7,9);
 
 function updateCamera() {
+
   camera.rotation.order = 'YXZ';
+
   camera.rotation.y = yaw;
+
   camera.rotation.x = pitch;
+
 }
 
 updateCamera();
 
-const hemi = new THREE.HemisphereLight(0xffdfaa,0x21120a,2.1);
-scene.add(hemi);
+scene.add(new THREE.HemisphereLight(0xffdfaa,0x21120a,2.1));
 
-const keyLight = new THREE.PointLight(0xffc45b,110,30);
-keyLight.position.set(0,6,-1);
+const keyLight = new THREE.PointLight(0xffc45b,125,32);
+
+keyLight.position.set(0,6,0);
+
 keyLight.castShadow = true;
+
 scene.add(keyLight);
 
 const redLight = new THREE.PointLight(0xa51c12,55,22);
+
 redLight.position.set(-7,4,-3);
+
 scene.add(redLight);
 
 const blueLight = new THREE.PointLight(0x244b9a,48,22);
+
 blueLight.position.set(7,4,-3);
+
 scene.add(blueLight);
 
-const warmLight = new THREE.PointLight(0xff9d36,35,18);
-warmLight.position.set(0,4,7);
-scene.add(warmLight);
-
 const mat = (color,roughness=.65,metalness=.1) =>
+
   new THREE.MeshStandardMaterial({color,roughness,metalness});
 
-function addBox(parent,w,h,d,x,y,z,material) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(w,h,d),
-    material
-  );
+function addBox(w,h,d,x,y,z,material,parent=scene) {
+
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+
   mesh.position.set(x,y,z);
+
   mesh.castShadow = true;
+
   mesh.receiveShadow = true;
+
   parent.add(mesh);
+
   return mesh;
+
 }
 
-function addCylinder(parent,r1,r2,h,x,y,z,material,segments=24) {
-  const mesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(r1,r2,h,segments),
-    material
-  );
+function addCylinder(rt,rb,h,x,y,z,material,parent=scene,segments=32) {
+
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,segments),material);
+
   mesh.position.set(x,y,z);
+
   mesh.castShadow = true;
+
   mesh.receiveShadow = true;
+
   parent.add(mesh);
+
   return mesh;
+
 }
 
-/* Suelo */
-const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(22,22),
-  mat(0x24190f,.8)
-);
+/* HABITACIÓN AMPLIA */
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30,30),mat(0x21170f));
+
 floor.rotation.x = -Math.PI/2;
-floor.position.y = 0;
+
 floor.receiveShadow = true;
+
 scene.add(floor);
 
-/* Paredes: frontal, laterales y trasera */
-addBox(scene,22,8,.45,0,4,-10.8,mat(0x302116));
-addBox(scene,.45,8,22,-10.8,4,0,mat(0x302116));
-addBox(scene,.45,8,22,10.8,4,0,mat(0x302116));
-addBox(scene,22,8,.45,0,4,10.8,mat(0x24190f));
+addBox(30,9,.5,0,4.5,-9.5,mat(0x302116));
 
-/* Rodapiés */
-addBox(scene,21.5,.25,.12,0,.2,-10.52,mat(0x090807));
-addBox(scene,.12,.25,21.5,-10.52,.2,0,mat(0x090807));
-addBox(scene,.12,.25,21.5,10.52,.2,0,mat(0x090807));
+addBox(.5,9,30,-15,4.5,0,mat(0x302116));
 
-/* Vigas y techo decorativo */
-for(let z=-8;z<=8;z+=4) {
-  addBox(scene,21,.16,.18,0,7.65,z,mat(0x100d09));
-}
+addBox(.5,9,30,15,4.5,0,mat(0x302116));
 
-for(let x=-8;x<=8;x+=4) {
-  addBox(scene,.16,.16,21,x,7.65,0,mat(0x100d09));
-}
+addBox(30,.5,30,0,9,0,mat(0x100b07));
 
-/* Paneles acústicos frontales */
-for(let x=-9;x<=9;x+=2) {
-  for(let y=1.4;y<=6.2;y+=1.55) {
-    addBox(scene,1.15,1.05,.12,x,y,-10.53,mat(0x171411));
-    addBox(scene,.08,.08,.04,x-.52,y,-10.43,mat(0x6a4619));
+/* ZÓCALOS Y MOLDURAS */
+
+addBox(30,.18,.15,0,.2,-9.2,mat(0x9b6b22,.3,.5));
+
+addBox(.15,.18,30,-14.7,.2,0,mat(0x9b6b22,.3,.5));
+
+addBox(.15,.18,30,14.7,.2,0,mat(0x9b6b22,.3,.5));
+
+/* PANELES ACÚSTICOS EN PARED TRASERA */
+
+for(let x=-13;x<=13;x+=2) {
+
+  for(let y=1.5;y<=7;y+=1.8) {
+
+    addBox(.95,1.25,.12,x,y,-9.18,mat((x%4===0)?0x171411:0x241b15));
+
   }
+
 }
 
-/* Paneles acústicos laterales */
+/* PANELES LATERALES */
+
 for(const side of [-1,1]) {
-  for(let z=-8;z<=8;z+=2.1) {
-    for(let y=1.6;y<=6;y+=2) {
-      addBox(scene,.12,1.25,1.25,side*10.53,y,z,mat(0x171411));
+
+  for(let z=-8;z<=10;z+=2.5) {
+
+    for(let y of [2.2,4.7]) {
+
+      addBox(.12,1.5,1.4,side*14.68,y,z,mat(0x171411));
+
     }
+
   }
+
 }
 
-/* Alfombra central */
-const rug = new THREE.Mesh(
-  new THREE.PlaneGeometry(8,5),
-  mat(0x35150f)
-);
-rug.rotation.x=-Math.PI/2;
-rug.position.set(0,.025,1.3);
-scene.add(rug);
+/* LUCES DE TECHO */
 
-/* Borde dorado de la alfombra */
-for(const z of [-1.2,3.8]) {
-  addBox(scene,8,.025,.035,0,.045,z,mat(0xb47b22,.3,.5));
+for(let x=-10;x<=10;x+=5) {
+
+  for(let z=-6;z<=6;z+=6) {
+
+    const lamp = new THREE.Mesh(
+
+      new THREE.BoxGeometry(2.2,.12,.55),
+
+      new THREE.MeshStandardMaterial({color:0xffd77b,emissive:0xffa51b,emissiveIntensity:1.2})
+
+    );
+
+    lamp.position.set(x,8.35,z);
+
+    scene.add(lamp);
+
+    const light = new THREE.PointLight(0xffc45b,22,10);
+
+    light.position.set(x,7.8,z);
+
+    scene.add(light);
+
+  }
+
 }
-for(const x of [-4,4]) {
-  addBox(scene,.035,.025,5,x,.045,1.3,mat(0xb47b22,.3,.5));
+
+/* MESA DE PRODUCCIÓN */
+
+addBox(7,.35,2.1,0,1.05,-2.5,mat(0x4a2d18));
+
+addBox(6.8,.18,1.95,0,1.31,-2.5,mat(0x151515,.3,.3));
+
+for(let x of [-2.7,2.7]) {
+
+  addBox(.22,1,.22,x,.5,-2.5,mat(0x090909));
+
 }
 
-/* Mesa principal de producción */
-const desk = new THREE.Group();
-desk.position.set(0,0,-2.5);
-scene.add(desk);
+for(let i=0;i<32;i++) {
 
-addBox(desk,6.8,.28,2.1,0,1.1,0,mat(0x51331c));
-addBox(desk,6.5,.16,1.9,0,1.32,0,mat(0x111111,.3,.4));
+  const led = new THREE.Mesh(
 
-for(const x of [-2.7,2.7]) {
-  addBox(desk,.2,1.1,.2,x,.55,.65,mat(0x21170f));
+    new THREE.BoxGeometry(.12,.04,.12),
+
+    new THREE.MeshBasicMaterial({color:i%4===0?0xffc928:(i%3===0?0x21a879:0x2977bb)})
+
+  );
+
+  led.position.set(-2.8+(i%16)*.37,1.42,-3.15+Math.floor(i/16)*1.25);
+
+  scene.add(led);
+
 }
 
-/* Mesa de mezclas */
-addBox(desk,3.1,.12,1.05,0,1.43,-.1,mat(0x252525,.35,.3));
+/* ALTAVOCES CON CONOS */
+
+for(const x of [-5,5]) {
+
+  addBox(1.25,2.5,.95,x,2.15,-5.3,mat(0x090909));
+
+  const woofer = new THREE.Mesh(new THREE.CircleGeometry(.38,32),mat(0x444444));
+
+  woofer.position.set(x,2.1,-4.8);
+
+  scene.add(woofer);
+
+  const tweeter = new THREE.Mesh(new THREE.CircleGeometry(.14,32),mat(0x888888,.25,.5));
+
+  tweeter.position.set(x,2.85,-4.8);
+
+  scene.add(tweeter);
+
+}
+
+/* MICRÓFONO Y SOPORTE */
+
+const micGroup = new THREE.Group();
+
+addCylinder(.045,.055,1.7,0,.9,0,mat(0x888888,.25,.8),micGroup,16);
+
+addCylinder(.12,.1,.34,.12,1.75,0,mat(0x171717,.3,.6),micGroup,20);
+
+addBox(.8,.06,.06,0,.08,0,mat(0x777777,.3,.8),micGroup);
+
+micGroup.position.set(-7,0,-1);
+
+scene.add(micGroup);
+
+/* TECLADO MUSICAL */
+
+addBox(3,.18,.8,-7,1.25,2,mat(0x111111));
 
 for(let i=0;i<18;i++) {
-  const led = new THREE.Mesh(
-    new THREE.BoxGeometry(.13,.035,.13),
-    mat(i%3===0?0xffc928:(i%3===1?0x21a879:0x2875c7),.3)
-  );
-  led.position.set(-1.35+(i%9)*.34,1.51,-.47+Math.floor(i/9)*.55);
-  desk.add(led);
+
+  addBox(.13,.04,.65,-8.35+i*.16,1.36,2,mat(0xe5e0d5));
+
+  if(i%3!==0) addBox(.08,.07,.35,-8.27+i*.16,1.41,1.85,mat(0x090909));
+
 }
 
-for(let i=0;i<8;i++) {
-  const knob = new THREE.Mesh(
-    new THREE.CylinderGeometry(.07,.07,.07,16),
-    mat(0xb9b9b9,.25,.7)
-  );
-  knob.position.set(-1.25+i*.36,1.53,.65);
-  desk.add(knob);
-}
+/* VINILO MEJORADO */
 
-/* Pantallas de ordenador */
-for(const x of [-1.15,1.15]) {
-  addBox(desk,1.35,1,.12,x,2.25,-.6,mat(0x090909,.3,.4));
-  addBox(desk,1.18,.78,.025,x,2.26,-.525,mat(0x18323b,.25,.2));
-  addBox(desk,.12,.5,.12,x,1.65,-.6,mat(0x555555,.3,.7));
-}
-
-/* Altavoces de estudio con conos */
-function createSpeaker(x,z) {
-  const g = new THREE.Group();
-  g.position.set(x,0,z);
-  scene.add(g);
-
-  addBox(g,1.05,2.3,.85,0,1.5,0,mat(0x080808,.4,.3));
-
-  const woofer = new THREE.Mesh(
-    new CylinderGeometrySafe(.34,.34,.08,32),
-    mat(0x333333,.25,.4)
-  );
-  woofer.rotation.x=Math.PI/2;
-  woofer.position.set(0,1.3,.46);
-  g.add(woofer);
-
-  const tweeter = new THREE.Mesh(
-    new THREE.SphereGeometry(.14,24,24),
-    mat(0x888888,.25,.5)
-  );
-  tweeter.position.set(0,2,.46);
-  g.add(tweeter);
-
-  addBox(g,1.12,.08,.9,0,.32,0,mat(0x5b3b20));
-}
-
-function CylinderGeometrySafe(a,b,h,s) {
-  return new THREE.CylinderGeometry(a,b,h,s);
-}
-
-createSpeaker(-4.6,-5.5);
-createSpeaker(4.6,-5.5);
-
-/* Estanterías laterales con discos */
-for(const side of [-1,1]) {
-  const x=side*9.65;
-
-  addBox(scene,.45,3.4,4.2,x,1.9,1.5,mat(0x4a2d18));
-
-  for(let shelf=0;shelf<3;shelf++) {
-    addBox(scene,.65,.12,4.1,x-side*.1,.85+shelf*1.05,1.5,mat(0x17100a));
-
-    for(let i=0;i<7;i++) {
-      const spine = new THREE.Mesh(
-        new THREE.BoxGeometry(.08,.72,.28),
-        mat([0x9b6922,0x8e3020,0x253d55,0xddd0a0][i%4])
-      );
-      spine.position.set(x-side*.43,.48+shelf*1.05, -.15+i*.48);
-      scene.add(spine);
-    }
-  }
-}
-
-/* Iluminación decorativa */
-for(let x=-8;x<=8;x+=4) {
-  const bulb = new THREE.Mesh(
-    new THREE.SphereGeometry(.14,18,18),
-    new THREE.MeshBasicMaterial({color:0xffc45b})
-  );
-  bulb.position.set(x,7.25,-9.8);
-  scene.add(bulb);
-
-  const light = new THREE.PointLight(0xffbd54,12,8);
-  light.position.set(x,6.9,-8.7);
-  scene.add(light);
-}
-
-/* Marcos decorativos en paredes */
-function createFrame(x,y,z,rotationY=0,color=0x9c6c24) {
-  const g = new THREE.Group();
-  g.position.set(x,y,z);
-  g.rotation.y=rotationY;
-  scene.add(g);
-
-  addBox(g,1.8,2.3,.13,0,0,0,mat(color,.35,.6));
-  addBox(g,1.55,2.05,.04,0,0,.09,mat(0x100b06));
-  addBox(g,1.35,1.85,.035,0,0,.12,mat(0x3c2110));
-  addBox(g,1.15,.06,.025,0,.78,.15,mat(0xffd45c,.3,.4));
-  addBox(g,.06,1.55,.025,0,0,.15,mat(0xffd45c,.3,.4));
-  return g;
-}
-
-createFrame(-5.8,4.3,-10.48,0);
-createFrame(5.8,4.3,-10.48,0);
-createFrame(-10.48,4.1,-3.5,-Math.PI/2);
-createFrame(10.48,4.1,4,-Math.PI/2);
-
-/* Personajes 3D estilizados */
-function createPerson(x,z,shirtColor=0x252525) {
-  const g = new THREE.Group();
-  g.position.set(x,0,z);
-  scene.add(g);
-
-  const skin=mat(0xb77b50);
-  const shirt=mat(shirtColor);
-  const trousers=mat(0x171717);
-  const shoes=mat(0x080808);
-
-  const body = new THREE.Mesh(
-    new THREE.CylinderGeometry(.3,.4,.95,16),
-    shirt
-  );
-  body.position.y=1.25;
-  body.castShadow=true;
-  g.add(body);
-
-  const head = new THREE.Mesh(
-    new THREE.SphereGeometry(.27,24,24),
-    skin
-  );
-  head.position.y=2;
-  head.castShadow=true;
-  g.add(head);
-
-  const hair = new THREE.Mesh(
-    new THREE.SphereGeometry(.275,24,16,0,Math.PI*2,0,Math.PI*.48),
-    mat(0x17100b)
-  );
-  hair.position.y=2.1;
-  g.add(hair);
-
-  for(const side of [-1,1]) {
-    const leg = new THREE.Mesh(
-      new THREE.CylinderGeometry(.12,.14,.75,12),
-      trousers
-    );
-    leg.position.set(side*.16,.42,0);
-    g.add(leg);
-
-    const foot = new THREE.Mesh(
-      new THREE.BoxGeometry(.22,.12,.38),
-      shoes
-    );
-    foot.position.set(side*.16,.09,-.08);
-    g.add(foot);
-
-    const arm = new THREE.Mesh(
-      new THREE.CylinderGeometry(.09,.12,.75,12),
-      shirt
-    );
-    arm.position.set(side*.39,1.35,0);
-    arm.rotation.z=side*.22;
-    g.add(arm);
-  }
-
-  return g;
-}
-
-const personOne=createPerson(-3.2,1.3,0x7d281c);
-personOne.rotation.y=-.3;
-
-const personTwo=createPerson(3.3,1.6,0x18384c);
-personTwo.rotation.y=.35;
-
-const personThree=createPerson(0,4.6,0x8c671c);
-personThree.rotation.y=Math.PI;
-
-/* Micrófono y soporte */
-function createMicrophone(x,z) {
-  const g=new THREE.Group();
-  g.position.set(x,0,z);
-  scene.add(g);
-
-  addCylinder(g,.045,.055,1.5,0,.8,0,mat(0x888888,.25,.8));
-  addCylinder(g,.09,.09,.3,0,1.62,0,mat(0x171717,.3,.7));
-  addCylinder(g,.025,.025,.7,0,1.75,-.25,mat(0x999999,.3,.7));
-  addCylinder(g,.32,.32,.06,0,.06,0,mat(0x222222));
-  return g;
-}
-
-createMicrophone(-7.8,1.5);
-
-/* Vinilo con plato */
 const vinylGroup = new THREE.Group();
-vinylGroup.position.set(7.5,2.25,-7.2);
-scene.add(vinylGroup);
 
 const disc = new THREE.Mesh(
-  new THREE.CylinderGeometry(1.05,1.05,.09,64),
-  mat(0x080808,.22,.35)
+
+  new THREE.CylinderGeometry(1.05,1.05,.1,80),
+
+  mat(0x080808,.2,.3)
+
 );
-disc.rotation.x=Math.PI/2;
+
+disc.rotation.x = Math.PI/2;
+
 vinylGroup.add(disc);
 
-for(let r=.35;r<1;r+=.16) {
+for(let r of [.35,.48,.62,.76,.9]) {
+
   const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(r,.012,8,64),
-    mat(0x555555,.3,.4)
+
+    new THREE.TorusGeometry(r,.012,6,80),
+
+    mat(0x444444,.3,.3)
+
   );
+
   ring.position.z=.06;
+
   vinylGroup.add(ring);
+
 }
 
 const label = new THREE.Mesh(
-  new THREE.CircleGeometry(.3,40),
-  mat(0x1db954)
+
+  new THREE.CircleGeometry(.29,48),
+
+  new THREE.MeshStandardMaterial({color:0x1db954,emissive:0x0b5b28})
+
 );
+
 label.position.z=.065;
+
 vinylGroup.add(label);
 
 const spindle = new THREE.Mesh(
-  new THREE.CylinderGeometry(.055,.055,.12,20),
-  mat(0xaaaaaa,.2,.8)
+
+  new THREE.CylinderGeometry(.055,.055,.12,24),
+
+  mat(0xd9b24e,.2,.8)
+
 );
+
 spindle.rotation.x=Math.PI/2;
-spindle.position.z=.08;
+
+spindle.position.z=.1;
+
 vinylGroup.add(spindle);
 
-/* Libro BACANO */
-const bookGroup = new THREE.Group();
-bookGroup.position.set(9.9,2.2,0);
-bookGroup.rotation.y=-Math.PI/2;
-scene.add(bookGroup);
+vinylGroup.position.set(9,2.4,-5.2);
 
-addBox(bookGroup,1.7,2.2,.22,0,0,0,mat(0x9a6a20,.45,.2));
-addBox(bookGroup,1.45,1.95,.05,0,0,.14,mat(0x17100a));
-addBox(bookGroup,1.2,.12,.04,0,.55,.18,mat(0xffd34e));
-addBox(bookGroup,.08,1.35,.04,0,-.1,.18,mat(0xffd34e));
+scene.add(vinylGroup);
 
-/* Ordenador de inscripción */
-const computerGroup=new THREE.Group();
-computerGroup.position.set(-5.5,1.2,-8.7);
-scene.add(computerGroup);
+/* ORDENADOR Y PANTALLAS */
 
-addBox(computerGroup,2.1,1.7,.2,0,1.8,0,mat(0x111111,.3,.5));
-addBox(computerGroup,1.8,1.35,.04,0,1.82,.13,mat(0x18333a,.25,.3));
-addBox(computerGroup,1.8,.12,.5,0,.85,.1,mat(0x171717));
-addBox(computerGroup,.7,.08,.5,0,.76,.1,mat(0x777777,.3,.7));
+addBox(2.2,1.5,.5,0,2.8,-7.2,mat(0x151515,.3));
 
-/* Cartel de eventos */
-const eventGroup=new THREE.Group();
-eventGroup.position.set(5.5,3.4,-10.45);
-scene.add(eventGroup);
+addBox(1.95,1.15,.06,0,2.85,-6.92,mat(0x18202b,.25));
 
-addBox(eventGroup,2.6,3.4,.16,0,0,0,mat(0x9a6b22,.35,.5));
-addBox(eventGroup,2.35,3.15,.04,0,0,.11,mat(0x170c08));
-addBox(eventGroup,1.9,.12,.04,0,.9,.15,mat(0xffd34e));
-addBox(eventGroup,1.5,.08,.04,0,.55,.15,mat(0xc58b2c));
-addBox(eventGroup,1.8,.07,.04,0,-.9,.15,mat(0xffd34e));
+addBox(1.4,.15,.65,0,2.05,-7.1,mat(0x111111));
 
-/* Trofeo 3D BACANO Awards */
-const trophyGroup=new THREE.Group();
-trophyGroup.position.set(-8.5,1.3,-6.8);
-scene.add(trophyGroup);
+addBox(.3,.55,.3,-1.1,2.4,-7.1,mat(0x777777,.25,.5));
 
-const goldMat=mat(0xffc52f,.2,.8);
-const darkGold=mat(0x9b6416,.25,.7);
+addBox(.3,.55,.3,1.1,2.4,-7.1,mat(0x777777,.25,.5));
 
-addCylinder(trophyGroup,.16,.22,.22,0,.12,0,darkGold);
-addCylinder(trophyGroup,.09,.12,.55,0,.48,0,goldMat);
-addCylinder(trophyGroup,.32,.2,.16,0,.83,0,darkGold);
+/* ESTANTERÍAS LATERALES CON DISCOS */
 
-const cup = new THREE.Mesh(
-  new THREE.CylinderGeometry(.2,.48,.65,32,1,true),
-  goldMat
-);
-cup.position.y=1.2;
-trophyGroup.add(cup);
+function makeShelf(x,z) {
 
-const rim = new THREE.Mesh(
-  new THREE.TorusGeometry(.36,.055,12,32),
-  goldMat
-);
-rim.position.y=1.53;
-trophyGroup.add(rim);
+  addBox(.35,3.2,2.8,x,2.2,z,mat(0x392416));
 
-for(const side of [-1,1]) {
-  const handle=new THREE.Mesh(
-    new THREE.TorusGeometry(.25,.055,12,24,Math.PI),
-    goldMat
-  );
-  handle.position.set(side*.38,1.28,0);
-  handle.rotation.z=side*Math.PI/2;
-  trophyGroup.add(handle);
+  for(let y of [.8,1.7,2.6,3.5]) {
+
+    addBox(.5,.12,2.9,x,y,z,mat(0x9a6a2b,.3,.4));
+
+  }
+
+  for(let i=0;i<10;i++) {
+
+    const book = addBox(.13,.65,.55,x-.15,1.15,z-1.05+i*.22,
+
+      mat([0x8e2016,0xd4a32b,0x202c42,0x57412a][i%4]));
+
+    book.rotation.z=(i%2)*.08;
+
+  }
+
 }
 
-addBox(trophyGroup,.85,.13,.55,0,-.03,0,darkGold);
+makeShelf(-13.8,-1);
 
-/* Etiquetas luminosas de cada sección */
-function makeLabelTexture(text) {
-  const c=document.createElement('canvas');
-  c.width=768;
-  c.height=192;
-  const ctx=c.getContext('2d');
+makeShelf(13.8,1);
 
-  ctx.fillStyle='#100b05';
-  ctx.fillRect(0,0,c.width,c.height);
+/* SOFÁ Y MESAS DE DESCANSO */
 
-  ctx.strokeStyle='#e7b13c';
-  ctx.lineWidth=7;
-  ctx.strokeRect(7,7,c.width-14,c.height-14);
+addBox(3,.65,1.1,5,.65,4.5,mat(0x392018));
 
-  ctx.fillStyle='#ffdf83';
-  ctx.font='900 72px Barlow Condensed, Arial';
-  ctx.textAlign='center';
-  ctx.textBaseline='middle';
-  ctx.fillText(text,c.width/2,c.height/2);
+addBox(3,.8,.25,5,1.1,5,mat(0x49271c));
 
-  const texture=new THREE.CanvasTexture(c);
-  texture.colorSpace=THREE.SRGBColorSpace;
-  return texture;
+addBox(.35,.8,1.1,3.65,.7,4.5,mat(0x24150f));
+
+addBox(.35,.8,1.1,6.35,.7,4.5,mat(0x24150f));
+
+addCylinder(.8,.8,.18,5,.35,2.8,mat(0x65451d));
+
+addCylinder(.08,.08,.7,5,.05,2.8,mat(0x302116));
+
+/* ALFOMBRA */
+
+const rug = new THREE.Mesh(new THREE.PlaneGeometry(8,5),mat(0x30130d));
+
+rug.rotation.x=-Math.PI/2;
+
+rug.position.set(0,.025,3);
+
+scene.add(rug);
+
+/* PLANTAS DECORATIVAS */
+
+function makePlant(x,z) {
+
+  addCylinder(.4,.55,.7,x,.35,z,mat(0x49301a));
+
+  for(let i=0;i<7;i++) {
+
+    const leaf = new THREE.Mesh(
+
+      new THREE.ConeGeometry(.22,1.4,8),
+
+      mat(0x24452a)
+
+    );
+
+    leaf.position.set(x+Math.sin(i)*.35,1.35,z+Math.cos(i)*.35);
+
+    leaf.rotation.z=Math.sin(i)*.5;
+
+    scene.add(leaf);
+
+  }
+
 }
 
-/* Objetos interactivos: el objeto entero y su etiqueta se pueden pulsar */
-const interactables=[];
+makePlant(-12,7);
 
-function addInteractiveObject(group,id,labelText,position,rotationY=0,colliderSize=[2.5,2.8,1.4]) {
-  group.position.set(...position);
-  group.rotation.y=rotationY;
-  group.userData.section=id;
-  scene.add(group);
+makePlant(12,-7);
 
-  const texture=makeLabelTexture(labelText);
-  const labelMesh=new THREE.Mesh(
-    new THREE.PlaneGeometry(2.5,.62),
-    new THREE.MeshBasicMaterial({map:texture,transparent:true})
-  );
+/* TROFEO 3D PRINCIPAL */
 
-  labelMesh.position.set(0,-1.85,.2);
-  group.add(labelMesh);
+function makeTrophy(parent,x,y,z,scale=1) {
 
-  const collider=new THREE.Mesh(
-    new THREE.BoxGeometry(...colliderSize),
-    new THREE.MeshBasicMaterial({
-      transparent:true,
-      opacity:0,
-      depthWrite:false
-    })
-  );
+  const gold = mat(0xffc928,.2,.8);
 
-  collider.userData.section=id;
-  group.add(collider);
+  const cup = new THREE.Group();
 
-  group.traverse(obj => {
-    if(obj.isMesh) {
-      obj.userData.section=id;
-      interactables.push(obj);
-    }
-  });
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(.35,.2,.5,32),gold);
 
-  return group;
+  bowl.scale.set(1,1,.7);
+
+  bowl.rotation.x=Math.PI/2;
+
+  cup.add(bowl);
+
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,.5,20),gold);
+
+  stem.position.z=-.42;
+
+  cup.add(stem);
+
+  const base = new THREE.Mesh(new THREE.BoxGeometry(.48,.16,.28),gold);
+
+  base.position.z=-.72;
+
+  cup.add(base);
+
+  const handleMat = new THREE.Mesh(new THREE.TorusGeometry(.23,.055,10,24,Math.PI),gold);
+
+  handleMat.position.set(-.35,0,0);
+
+  handleMat.rotation.z=Math.PI/2;
+
+  cup.add(handleMat);
+
+  const handle2 = handleMat.clone();
+
+  handle2.position.x=.35;
+
+  handle2.rotation.z=-Math.PI/2;
+
+  cup.add(handle2);
+
+  cup.position.set(x,y,z);
+
+  cup.scale.setScalar(scale);
+
+  parent.add(cup);
+
+  return cup;
+
 }
 
-/* Posiciones repartidas por las cuatro paredes */
-const servicesObject=createMicrophone(0,0);
-scene.remove(servicesObject);
-addInteractiveObject(
-  servicesObject,'services','SERVICIOS',
-  [-7.8,0,1.5],0,[2.8,3.2,2]
-);
+/* VITRINA DE PREMIOS */
 
-const joinObject=computerGroup;
-addInteractiveObject(
-  joinObject,'join','ÚNETE A BACANO',
-  [-5.5,1.2,-8.7],0,[3,3.2,2]
-);
+addBox(3.1,2.8,.2,12,2.5,-8.9,mat(0x72511b));
 
-addInteractiveObject(
-  eventGroup,'events','EVENTOS',
-  [5.5,3.4,-10.45],0,[3.2,4,1.5]
-);
+addBox(2.8,2.5,.08,12,2.5,-8.76,mat(0x101010,.2,.3));
 
-addInteractiveObject(
-  bookGroup,'about','QUIÉNES SOMOS',
-  [9.9,2.2,0],-Math.PI/2,[1.5,3,3]
-);
+for(let i=0;i<3;i++) {
 
-addInteractiveObject(
-  vinylGroup,'playlist','PLAYLIST',
-  [7.5,2.25,-7.2],0,[3,3,2]
-);
+  const t = makeTrophy(scene,11+i,2.4,-8.55,.65);
 
-addInteractiveObject(
-  trophyGroup,'awards','BACANO AWARDS',
-  [-8.5,1.3,-6.8],0,[2.5,3.4,2]
-);
+  t.rotation.x=-Math.PI/2;
 
-/* =========================================
-   CÁMARA Y MOVIMIENTO
-========================================= */
+}
+
+/* CARTELERÍA INTERACTIVA 3D */
 
 const raycaster = new THREE.Raycaster();
+
 const pointer = new THREE.Vector2();
 
+const hotspotObjects = [];
+
+const hotspots = [
+
+  {label:'SERVICIOS',id:'services',pos:[-10,2.4,-2.5],rot:Math.PI/2},
+
+  {label:'ÚNETE A BACANO',id:'join',pos:[0,3.1,-8.75],rot:0},
+
+  {label:'EVENTOS',id:'events',pos:[-7,2.7,-8.7],rot:0},
+
+  {label:'QUIÉNES SOMOS',id:'about',pos:[-13.9,2.8,5],rot:Math.PI/2},
+
+  {label:'PLAYLIST',id:'playlist',pos:[10,3,-5.3],rot:-Math.PI/2},
+
+  {label:'BACANO AWARDS',id:'awards',pos:[13.9,2.8,-5],rot:-Math.PI/2}
+
+];
+
+function makeSign(h) {
+
+  const group = new THREE.Group();
+
+  const frame = new THREE.Mesh(
+
+    new THREE.BoxGeometry(3.3,1.15,.18),
+
+    mat(0x9c6c20,.25,.7)
+
+  );
+
+  group.add(frame);
+
+  const inner = new THREE.Mesh(
+
+    new THREE.BoxGeometry(3.12,.97,.04),
+
+    mat(0x120c06,.35,.3)
+
+  );
+
+  inner.position.z=.11;
+
+  group.add(inner);
+
+  const glow = new THREE.PointLight(0xffc34b,5,5);
+
+  glow.position.set(0,0,.6);
+
+  group.add(glow);
+
+  const textCanvas = document.createElement('canvas');
+
+  textCanvas.width=1024;
+
+  textCanvas.height=300;
+
+  const ctx=textCanvas.getContext('2d');
+
+  ctx.clearRect(0,0,1024,300);
+
+  ctx.fillStyle='#ffdc78';
+
+  ctx.textAlign='center';
+
+  ctx.textBaseline='middle';
+
+  let fontSize=h.label.length>13?65:82;
+
+  ctx.font=`bold ${fontSize}px Georgia`;
+
+  ctx.shadowColor='#ffbf37';
+
+  ctx.shadowBlur=18;
+
+  ctx.fillText(h.label,512,150);
+
+  const texture=new THREE.CanvasTexture(textCanvas);
+
+  texture.colorSpace=THREE.SRGBColorSpace;
+
+  const signText = new THREE.Mesh(
+
+    new THREE.PlaneGeometry(3.02,.86),
+
+    new THREE.MeshBasicMaterial({map:texture,transparent:true,side:THREE.DoubleSide})
+
+  );
+
+  signText.position.z=.15;
+
+  group.add(signText);
+
+  group.position.set(...h.pos);
+
+  group.rotation.y=h.rot;
+
+  group.userData.section=h.id;
+
+  group.userData.label=h.label;
+
+  group.userData.glow=glow;
+
+  scene.add(group);
+
+  hotspotObjects.push(group);
+
+  /* Área de clic invisible y más grande */
+
+  const hit = new THREE.Mesh(
+
+    new THREE.BoxGeometry(4.2,1.8,.8),
+
+    new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})
+
+  );
+
+  hit.position.copy(group.position);
+
+  hit.rotation.y=h.rot;
+
+  hit.userData.section=h.id;
+
+  hit.userData.parentSign=group;
+
+  scene.add(hit);
+
+  hotspotObjects.push(hit);
+
+}
+
+hotspots.forEach(makeSign);
+
+/* OBJETO VINILO PULSABLE */
+
+const vinylHit = new THREE.Mesh(
+
+  new THREE.SphereGeometry(1.5,16,16),
+
+  new THREE.MeshBasicMaterial({transparent:true,opacity:0})
+
+);
+
+vinylHit.position.copy(vinylGroup.position);
+
+vinylHit.userData.section='playlist';
+
+scene.add(vinylHit);
+
+hotspotObjects.push(vinylHit);
+
+/* TROFEO DE AWARDS PULSABLE */
+
+const trophyHit = new THREE.Mesh(
+
+  new THREE.BoxGeometry(3,3,2),
+
+  new THREE.MeshBasicMaterial({transparent:true,opacity:0})
+
+);
+
+trophyHit.position.set(12,2.6,-7.4);
+
+trophyHit.userData.section='awards';
+
+scene.add(trophyHit);
+
+hotspotObjects.push(trophyHit);
+
+/* PROXIMIDAD: LOS CARTELES APARECEN AL ACERCARSE */
+
+const prompt = document.getElementById('lookPrompt');
+
+let currentTarget = null;
+
+function updateSigns() {
+
+  const pos = camera.position;
+
+  let nearest = null;
+
+  let nearestDistance = Infinity;
+
+  hotspotObjects.forEach(obj => {
+
+    if(!obj.userData.section || !obj.userData.label) return;
+
+    const d = pos.distanceTo(obj.position);
+
+    const opacity = THREE.MathUtils.clamp((13-d)/5,0,1);
+
+    obj.visible = opacity > .02;
+
+    obj.traverse(child => {
+
+      if(child.material && child.material.transparent) {
+
+        child.material.opacity = opacity;
+
+      }
+
+    });
+
+    if(d < nearestDistance) {
+
+      nearestDistance=d;
+
+      nearest=obj;
+
+    }
+
+  });
+
+  currentTarget = nearestDistance < 5 ? nearest : null;
+
+}
+
+/* APUNTAR Y SELECCIONAR */
+
 function pick(clientX,clientY) {
+
   const rect=canvas.getBoundingClientRect();
 
   pointer.x=((clientX-rect.left)/rect.width)*2-1;
+
   pointer.y=-((clientY-rect.top)/rect.height)*2+1;
 
   raycaster.setFromCamera(pointer,camera);
 
-  const hits=raycaster.intersectObjects(interactables,true);
+  const hits=raycaster.intersectObjects(hotspotObjects,true);
 
   if(hits.length) {
+
     let object=hits[0].object;
 
-    while(object && !object.userData.section) {
-      object=object.parent;
-    }
+    while(object && !object.userData.section) object=object.parent;
 
-    if(object?.userData.section) {
-      openPanel(object.userData.section);
-    }
+    if(object?.userData.section) openPanel(object.userData.section,'studio');
+
   }
+
 }
 
-let dragging=false;
-let moved=false;
-let lastX=0;
-let lastY=0;
-let startX=0;
-let startY=0;
+/* CÁMARA: ARRASTRAR PARA MIRAR */
+
+let dragging=false,moved=false;
+
+let lastX=0,lastY=0,startX=0,startY=0;
+
+let lastTap=0;
 
 canvas.addEventListener('pointerdown',e => {
-  dragging=true;
-  moved=false;
-  lastX=e.clientX;
-  lastY=e.clientY;
-  startX=e.clientX;
-  startY=e.clientY;
+
+  dragging=true;moved=false;
+
+  lastX=e.clientX;lastY=e.clientY;
+
+  startX=e.clientX;startY=e.clientY;
+
   canvas.setPointerCapture(e.pointerId);
+
 });
 
 canvas.addEventListener('pointermove',e => {
+
   if(!dragging) return;
 
   const dx=e.clientX-lastX;
+
   const dy=e.clientY-lastY;
 
-  if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>5) {
-    moved=true;
-  }
+  if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>5) moved=true;
 
-  yaw-=dx*.004;
-  pitch-=dy*.003;
+  yaw -= dx*.004;
+
+  pitch -= dy*.003;
+
   pitch=Math.max(-.65,Math.min(.5,pitch));
 
-  lastX=e.clientX;
-  lastY=e.clientY;
+  lastX=e.clientX;lastY=e.clientY;
 
   updateCamera();
+
 });
 
 canvas.addEventListener('pointerup',e => {
+
   if(!dragging) return;
 
   dragging=false;
 
-  if(!moved) pick(e.clientX,e.clientY);
+  if(!moved) {
+
+    const now=Date.now();
+
+    if(now-lastTap<350) movePlayer(1.25);
+
+    lastTap=now;
+
+    pick(e.clientX,e.clientY);
+
+  }
+
 });
 
-canvas.addEventListener('pointercancel',() => {
-  dragging=false;
-});
+canvas.addEventListener('pointercancel',() => {dragging=false});
 
-/* Movimiento continuo con botones */
-const movement={
-  forward:false,
-  back:false,
-  left:false,
-  right:false
-};
+/* MOVIMIENTO POR TECLADO Y PANTALLA */
 
-function bindMoveButton(id,direction) {
-  const button=document.getElementById(id);
-
-  button.addEventListener('pointerdown',e => {
-    e.preventDefault();
-    movement[direction]=true;
-    button.setPointerCapture(e.pointerId);
-  });
-
-  const stop=() => {
-    movement[direction]=false;
-  };
-
-  button.addEventListener('pointerup',stop);
-  button.addEventListener('pointercancel',stop);
-  button.addEventListener('lostpointercapture',stop);
-}
-
-bindMoveButton('moveForward','forward');
-bindMoveButton('moveBack','back');
-bindMoveButton('moveLeft','left');
-bindMoveButton('moveRight','right');
-
-/* También se puede caminar con WASD o flechas del teclado */
-const keyMap={
-  'w':'forward','ArrowUp':'forward',
-  's':'back','ArrowDown':'back',
-  'a':'left','ArrowLeft':'left',
-  'd':'right','ArrowRight':'right'
-};
+const keys = {};
 
 window.addEventListener('keydown',e => {
-  const direction=keyMap[e.key];
-  if(direction) {
-    movement[direction]=true;
-    e.preventDefault();
-  }
+
+  keys[e.key.toLowerCase()]=true;
+
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault();
+
 });
 
-window.addEventListener('keyup',e => {
-  const direction=keyMap[e.key];
-  if(direction) movement[direction]=false;
-});
+window.addEventListener('keyup',e => {keys[e.key.toLowerCase()]=false});
 
-window.addEventListener('blur',() => {
-  Object.keys(movement).forEach(key => movement[key]=false);
-});
+function movePlayer(amount) {
 
-function movePlayer(delta) {
-  const speed=4.2*delta;
+  const direction = new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
 
-  const forward=new THREE.Vector3(
-    -Math.sin(yaw),
-    0,
-    -Math.cos(yaw)
-  );
+  camera.position.addScaledVector(direction,amount);
 
-  const right=new THREE.Vector3(
-    Math.cos(yaw),
-    0,
-    -Math.sin(yaw)
-  );
+  camera.position.x=THREE.MathUtils.clamp(camera.position.x,-13.5,13.5);
 
-  if(movement.forward) camera.position.addScaledVector(forward,speed);
-  if(movement.back) camera.position.addScaledVector(forward,-speed);
-  if(movement.left) camera.position.addScaledVector(right,-speed);
-  if(movement.right) camera.position.addScaledVector(right,speed);
+  camera.position.z=THREE.MathUtils.clamp(camera.position.z,-8.5,13.5);
 
-  /* Límites del estudio */
-  camera.position.x=THREE.MathUtils.clamp(camera.position.x,-9.3,9.3);
-  camera.position.z=THREE.MathUtils.clamp(camera.position.z,-9.3,9.3);
-  camera.position.y=1.68;
 }
 
-/* =========================================
-   MÚSICA
-========================================= */
+function moveSide(amount) {
+
+  const direction = new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+
+  camera.position.addScaledVector(direction,amount);
+
+  camera.position.x=THREE.MathUtils.clamp(camera.position.x,-13.5,13.5);
+
+  camera.position.z=THREE.MathUtils.clamp(camera.position.z,-8.5,13.5);
+
+}
+
+let forwardHeld=false,backHeld=false;
+
+function bindHold(id,setter) {
+
+  const el=document.getElementById(id);
+
+  el.addEventListener('pointerdown',e => {e.preventDefault();setter(true)});
+
+  ['pointerup','pointerleave','pointercancel'].forEach(ev =>
+
+    el.addEventListener(ev,() => setter(false))
+
+  );
+
+}
+
+bindHold('moveForward',v=>forwardHeld=v);
+
+bindHold('moveBack',v=>backHeld=v);
+
+/* SONIDO: ARCHIVO MP3 DEL REPOSITORIO */
 
 const bgMusic=document.getElementById('bgMusic');
+
 const soundBtn=document.getElementById('soundBtn');
 
 let soundOn=false;
 
 soundBtn.addEventListener('click',async() => {
+
   if(!soundOn) {
+
     try {
-      bgMusic.volume=.55;
+
       await bgMusic.play();
+
       soundOn=true;
+
       soundBtn.textContent='♫ SONIDO ON';
+
       soundBtn.setAttribute('aria-pressed','true');
+
     } catch(error) {
-      console.error('No se pudo reproducir la canción:',error);
+
+      console.error('No se pudo reproducir el archivo de audio:',error);
+
       soundBtn.textContent='♫ REINTENTAR SONIDO';
+
     }
+
   } else {
+
     bgMusic.pause();
+
     soundOn=false;
+
     soundBtn.textContent='♫ SONIDO OFF';
+
     soundBtn.setAttribute('aria-pressed','false');
+
   }
+
 });
 
-/* =========================================
-   INICIO Y ANIMACIÓN
-========================================= */
+bgMusic.addEventListener('ended',() => {
 
-document.getElementById('enter').addEventListener('click',() => {
-  document.getElementById('intro').classList.add('hidden');
+  if(soundOn) bgMusic.play();
+
 });
 
-let previousTime=0;
+/* TROFEO 3D DENTRO DEL PANEL AWARDS */
 
-function animate(time=0) {
+function makePanelTrophy() {
+
+  const holder=document.getElementById('trophyPanelCanvas');
+
+  if(!holder || holder.dataset.ready) return;
+
+  holder.dataset.ready='1';
+
+  const r=new THREE.WebGLRenderer({alpha:true,antialias:true});
+
+  r.setPixelRatio(Math.min(window.devicePixelRatio,2));
+
+  r.setSize(130,145);
+
+  holder.appendChild(r.domElement);
+
+  const s=new THREE.Scene();
+
+  const c=new THREE.PerspectiveCamera(40,130/145,.1,20);
+
+  c.position.set(0,0,4);
+
+  s.add(new THREE.AmbientLight(0xffffff,1.5));
+
+  const l=new THREE.PointLight(0xffc34b,5,10);
+
+  l.position.set(2,3,3);s.add(l);
+
+  const gold=new THREE.MeshStandardMaterial({color:0xffc928,metalness:.8,roughness:.2});
+
+  const cup=new THREE.Group();
+
+  const bowl=new THREE.Mesh(new THREE.CylinderGeometry(.45,.25,.55,32),gold);
+
+  cup.add(bowl);
+
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.1,.13,.55,20),gold);
+
+  stem.position.y=-.52;cup.add(stem);
+
+  const base=new THREE.Mesh(new THREE.BoxGeometry(.65,.16,.4),gold);
+
+  base.position.y=-.85;cup.add(base);
+
+  for(const side of [-1,1]) {
+
+    const handle=new THREE.Mesh(new THREE.TorusGeometry(.25,.055,10,24,Math.PI),gold);
+
+    handle.position.x=side*.42;
+
+    handle.rotation.z=side===-1?Math.PI/2:-Math.PI/2;
+
+    cup.add(handle);
+
+  }
+
+  cup.position.y=.35;s.add(cup);
+
+  function renderTrophy() {
+
+    if(!holder.isConnected) return;
+
+    cup.rotation.y+=.012;
+
+    r.render(s,c);
+
+    requestAnimationFrame(renderTrophy);
+
+  }
+
+  renderTrophy();
+
+}
+
+/* ANIMACIÓN GENERAL */
+
+function animate() {
+
   requestAnimationFrame(animate);
 
-  const delta=Math.min((time-previousTime)/1000,.05);
-  previousTime=time;
+  const speed=.105;
 
-  movePlayer(delta);
+  if(keys['w']||keys['arrowup']||forwardHeld) movePlayer(speed);
+
+  if(keys['s']||keys['arrowdown']||backHeld) movePlayer(-speed);
+
+  if(keys['a']||keys['arrowleft']) moveSide(-speed);
+
+  if(keys['d']||keys['arrowright']) moveSide(speed);
 
   vinylGroup.rotation.z+=.002;
 
+  updateSigns();
+
+  raycaster.setFromCamera(new THREE.Vector2(0,0),camera);
+
+  const hits=raycaster.intersectObjects(hotspotObjects,true);
+
+  let target=null;
+
+  if(hits.length && hits[0].distance<7) {
+
+    let object=hits[0].object;
+
+    while(object && !object.userData.section) object=object.parent;
+
+    if(object?.userData.section) target=object;
+
+  }
+
+  if(target) {
+
+    prompt.classList.add('visible');
+
+    prompt.textContent='PULSA AQUÍ';
+
+  } else {
+
+    prompt.classList.remove('visible');
+
+  }
+
   renderer.render(scene,camera);
+
 }
 
 animate();
 
-/* Adaptación a cualquier pantalla */
+/* RESPONSIVE */
+
 window.addEventListener('resize',() => {
+
   const width=window.innerWidth;
+
   const height=window.innerHeight;
 
   camera.aspect=width/height;
+
   camera.updateProjectionMatrix();
 
   renderer.setSize(width,height);
+
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.7));
+
 });
+
 </script>
 
 </body>
+
 </html>
